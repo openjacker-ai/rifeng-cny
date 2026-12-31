@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+
+  <title>春节大扫除 · 双层水盆试玩 V2.0.1</title>
+
+  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
+  <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
+
+  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- force webkit on 360 -->
+  <meta name="renderer" content="webkit"/>
+  <meta name="force-rendering" content="webkit"/>
+  <!-- force edge on IE -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <!-- force full screen on some browser -->
+  <meta name="full-screen" content="yes"/>
+  <meta name="x5-fullscreen" content="true"/>
+  <meta name="360-fullscreen" content="true"/>
+
+  <!--fix fireball/issues/3568 -->
+  <!--<meta name="browsermode" content="application">-->
+  <meta name="x5-page-mode" content="app">
+
+  <!--<link rel="apple-touch-icon" href=".png" />-->
+  <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
+
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffe0c6">
+<link rel="icon" href="data:,">
+<link rel="preload" href="./cocos-js/virtual_cc-B_ePsHQI.js" as="script">
+<link rel="preload" href="./cocos-js/cc.js" as="script">
+<link rel="preload" href="./application.js" as="script">
+<style>
+#wait201{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#ffdbbb,#fff3e9 50%,#f5eff8);color:#8b3222;font:15px/1.6 -apple-system,system-ui,sans-serif}
+#wait201 strong{font-size:26px;letter-spacing:2px;margin:18px 0 5px}
+#wait201 button{margin-top:24px;color:#fff6e4;background:#bf442a;border:none;font-size:16px;font-weight:bold;border-radius:30px;padding:12px 27px}
+.bowl{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 37% 39%,#a4ffff,#48cedf 45%,#1794ad);border:5px solid #ffedbc;box-shadow:0 0 0 2px #eba853,0 4px 0 2px #cc5033,2px 8px 18px #9a452332;position:relative}
+.bowl b{position:absolute;inset:5%;border:2px solid white;border-radius:50%;animation:rip201 1.5s infinite ease-out}
+@keyframes rip201{from{transform:scale(.1);opacity:1}to{transform:scale(1);opacity:0}}
+</style>
+</head>
+<body><div id="wait201" role="status"><span class="bowl" aria-hidden="true"><b></b></span><strong>春节大扫除</strong><span id="note201">正在准备水盆和清洁用品…</span><button id="again201" hidden>重新加载</button></div>
+<script>
+(function(){
+ var panel=document.getElementById('wait201'), tip=document.getElementById('note201'), btn=document.getElementById('again201');
+ function help(s){if(panel){tip.textContent=s;btn.hidden=false}}
+ var timer=setTimeout(function(){help('网络有点慢，可以继续等待或重新加载')},18000)
+ btn.onclick=function(){location.reload()}
+ window.fail201=function(){clearTimeout(timer);help('加载遇到问题，请重试或在手机浏览器中打开')}
+ window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')window.fail201()},true)
+ window.ready201=function(){
+  clearTimeout(timer)
+  requestAnimationFrame(function(){requestAnimationFrame(function(){if(panel){panel.remove();panel=null}})})
+ }
+})()
+</script>
+  <div id="GameDiv" cc_exact_fit_screen="true">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+      </div>
+    </div>
+  
+
+<!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.js').catch(function(err) { console.error(err);window.fail201(); })
+</script>
+
+</body>
+</html>
